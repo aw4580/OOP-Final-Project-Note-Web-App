@@ -8,3 +8,13 @@
 ## Tech Stack:
 
 - Java
+
+## Run locally
+
+With JDK 17 or newer and Maven installed, run this from the project folder:
+
+```sh
+mvn compile exec:java
+```
+
+Open <http://127.0.0.1:8080>. The form submits coordinates to the Javalin server, which updates the Java `MainUI` position.

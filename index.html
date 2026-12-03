@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinate Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <form id="coordinate-form" aria-label="Coordinates">
+    <label for="x">X coordinate
+      <input id="x" name="x" type="number" step="1" min="-2147483648" max="2147483647" required>
+    </label>
+    <label for="y">Y coordinate
+      <input id="y" name="y" type="number" step="1" min="-2147483648" max="2147483647" required>
+    </label>
+    <button type="submit">Submit</button>
+    <output for="x y" id="submitted-coordinate" aria-live="polite"></output>
+  </form>
+
+  <script src="eventListener.js" defer></script>
+</body>
+</html>
