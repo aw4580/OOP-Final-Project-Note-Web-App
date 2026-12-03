@@ -8,3 +8,5 @@
 ## Tech Stack:
 
 - Java
+- Javalin
+- HTML + CSS
