@@ -1,4 +1,5 @@
-const form = document.getElementById('coordinate-form');
+//const form = document.getElementById('coordinate-form');
+const form = document.getElementById('note-form');
 const xInput = document.getElementById('x');
 const yInput = document.getElementById('y');
 const submitButton = form.querySelector('button[type="submit"]');
