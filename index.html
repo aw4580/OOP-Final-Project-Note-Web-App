@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <form id="coordinate-form" aria-label="Coordinates">
+  <!-- <form id="coordinate-form" aria-label="Coordinates"> -->
+  <form id="note-form" aria-label="Parameters">
+      <label>Standard <input type="radio" name="notetype" value="standard" required></label>
+      <label>Colorable <input type="radio" name="notetype" value="colorable"></label>
+      <label>Golden <input type="radio" name="notetype" value="golden"></label>
+      <label>Hidden <input type="radio" name="notetype" value="hoverable"></label>
+      <label>Temporary <input type="radio" name="notetype" value="expirable"></label>
     <label for="x">X coordinate
       <input id="x" name="x" type="number" step="1" min="-2147483648" max="2147483647" required>
     </label>
