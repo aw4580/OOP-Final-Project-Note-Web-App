@@ -8,6 +8,8 @@
 ## Tech Stack:
 
 - Java
+- Javalin
+- HTML + CSS
 
 ## Run locally
 
