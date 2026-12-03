@@ -44,3 +44,22 @@ button {
 output:empty {
   margin-top: -0.75rem;
 }
+
+#notes-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #222;
+  background: #fff8c5;
+  overflow-wrap: break-word;
+}
