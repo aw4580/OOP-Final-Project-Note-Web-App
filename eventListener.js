@@ -1,5 +1,12 @@
 //const form = document.getElementById('coordinate-form');
+
+// To test, run the server and in terminal, try:
+// curl -i -X POST http://localhost:8080/move -d "x=10&y=20"
+// curl -i -X POST http://localhost:8080/move -d "x=abc&y=20"
+// replace localhost with whichever port Javalin is running on
+
 const form = document.getElementById('note-form');
+
 const xInput = document.getElementById('x');
 const yInput = document.getElementById('y');
 const submitButton = form.querySelector('button[type="submit"]');
@@ -9,6 +16,9 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const x = xInput.valueAsNumber;
   const y = yInput.valueAsNumber;
+  const noteRadio = form.querySelector('input[name="notetype"]:checked');
+  const noteType = noteRadio ? noteRadio.value : null;
+
   submitButton.disabled = true;
   try {
     const response = await fetch('/move', {
