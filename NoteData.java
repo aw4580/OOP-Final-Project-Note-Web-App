@@ -1,8 +1,8 @@
 public class NoteData {
 
     private String type;
-    private String text;
-    private Coordinate coordinate;
+    private String textContent;
+    private final Coordinate position = new Coordinate(0, 0);
     private String expireTime;
     private String color;
 
@@ -14,17 +14,20 @@ public class NoteData {
     }
 
     public String getText() {
-        return text;
+        return textContent;
     }
     public void setText(String text) {
-        this.text = text;
+        this.textContent = text;
     }
 
-    public Coordinate getCoordinate() {
-        return coordinate;
+    public int[] getCoordinates() {
+        return position.getCoordinate();
     }
-    public void setCoordinate(Coordinate coordinate) {
-        this.coordinate = coordinate;
+    public void setCoordinate(Coordinate position) {
+        this.position.setCoordinate(position);
+    }
+    public void setCoordinates(Integer x, Integer y) {
+        position.setCoordinate(x, y);
     }
 
     public String getExpireTime() {
@@ -40,5 +43,4 @@ public class NoteData {
     public void setColor(String color) {
         this.color = color;
     }
-
 }
