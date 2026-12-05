@@ -1,0 +1,46 @@
+public class NoteData {
+
+    private String type;
+    private String textContent;
+    private final Coordinate position = new Coordinate(0, 0);
+    private String expireTime;
+    private String color;
+
+    public String getType() {
+        return type;
+    }
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getText() {
+        return textContent;
+    }
+    public void setText(String text) {
+        this.textContent = text;
+    }
+
+    public int[] getCoordinates() {
+        return position.getCoordinate();
+    }
+    public void setCoordinate(Coordinate position) {
+        this.position.setCoordinate(position);
+    }
+    public void setCoordinates(Integer x, Integer y) {
+        position.setCoordinate(x, y);
+    }
+
+    public String getExpireTime() {
+        return expireTime;
+    }
+    public void setExpireTime(String expireTime) {
+        this.expireTime = expireTime;
+    }
+
+    public String getColor() {
+        return color;
+    }
+    public void setColor(String color) {
+        this.color = color;
+    }
+}

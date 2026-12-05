@@ -3,8 +3,11 @@ import java.util.UUID;
 public abstract class Note {
     private final String UID = UUID.randomUUID().toString();
     private Integer count = 0;
+    /*
     private String textContent = "";
     private final Coordinate position = new Coordinate(0, 0);
+    */
+   private NoteData noteData = new NoteData();
 
     public String getUID() {
         return UID;
@@ -18,6 +21,7 @@ public abstract class Note {
         count = newCount;
     }
 
+/* 
     public String getTextContent() {
         return textContent;
     }
@@ -36,6 +40,13 @@ public abstract class Note {
 
     public void setCoordinate(Coordinate position) {
         this.position.setCoordinate(position);
+    }
+*/
+    public NoteData getNoteData() {
+        return noteData;
+    }
+    public void setNoteData(NoteData noteData) {
+        this.noteData = noteData;
     }
 
     public abstract void show();
