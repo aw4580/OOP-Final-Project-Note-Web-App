@@ -15,56 +15,52 @@ import java.util.ArrayList;
         append the new items to memory and then finally write to disk.
     The write/read logic should be sound, but we'll need to evaluate moving to JSON, which will need custom loaders that handle creating objects.
 */
-public class FileManager {
+public class NoteFileManager {
 
     /**
-     * Appends a serializable object to a given path on disk.
+     * Appends a Note object to a given path on disk.
      *
      * @param filePath      disk filepath
-     * @param obj           the object being saved, usually a Note object
-     * @param expectedClass class of the objects stored in the file
+     * @param note           the note or subtype of note being saved
      * @throws IOException            Exception if writing to disk fails
-     * @throws ClassNotFoundException Cannot cast Serializable Object back to original class
+     * @throws ClassNotFoundException  Exception when casting object back to original class
      */
-    public <T extends Serializable> void write(String filePath, T obj, Class<T> expectedClass)
+    public void writeOne(String filePath, Note note)
             throws IOException, ClassNotFoundException {
-        ArrayList<T> single = new ArrayList<>();
-        single.add(obj);
-        writeAll(filePath, single, expectedClass);
+        ArrayList<Note> single = new ArrayList<>();
+        single.add(note);
+        writeAll(filePath, single);
     }
 
     /**
-     * Appends an arrayList of serializable objects to a given path on disk while preserving existing items.
+     * Appends an arrayList of Notes to a given path on disk while preserving existing items.
      *
      * @param filePath      disk filepath
-     * @param objs          the arrayList of objects being appended
-     * @param expectedClass class of the objects stored in the file
+     * @param notes          the arrayList of notes being appended
      * @throws IOException            Exception if writing to disk fails
-     * @throws ClassNotFoundException Cannot cast Serializable Object back to original class
+     * @throws ClassNotFoundException  Exception when casting object back to original class
      */
-    public <T extends Serializable> void writeAll(String filePath, ArrayList<T> objs, Class<T> expectedClass)
+    public void writeAll(String filePath, ArrayList<Note> notes)
             throws IOException, ClassNotFoundException {
-        // we need to use a wildcard T since an ArrayList of objects implementing Serializable isn't a subtype of ArrayList<Serializable>
-        ArrayList<T> combined = read(filePath, expectedClass);
-        combined.addAll(objs);
+        ArrayList<Note> combined = read(filePath);
+        combined.addAll(notes);
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filePath))) {
-            for (T item : combined) {
+            for (Note item : combined) {
                 out.writeObject(item);
             }
         }
     }
 
     /**
-     * Reads serialized objects from disk into an ArrayList.
-     *
+     * Reads notes from disk into an ArrayList.
+     * 
      * @param filePath      disk filepath
-     * @param expectedClass class of the objects being read
-     * @return ArrayList of read objects
+     * @return ArrayList of note objects
      * @throws IOException            Exception when reading file
-     * @throws ClassNotFoundException Cannot cast Serializable Object back to original class
+     * @throws ClassNotFoundException  Exception when casting object back to original class
      */
-    public <T> ArrayList<T> read(String filePath, Class<T> expectedClass) throws IOException, ClassNotFoundException {
-        ArrayList<T> arr = new ArrayList<>();
+    public ArrayList<Note> read(String filePath) throws IOException, ClassNotFoundException {
+        ArrayList<Note> arr = new ArrayList<>();
         File file = new File(filePath);
         if (!file.exists() || file.length() == 0) {
             return arr;
@@ -72,7 +68,7 @@ public class FileManager {
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))) {
             while (true) {
                 try {
-                    arr.add(expectedClass.cast(in.readObject()));
+                    arr.add((Note) in.readObject());
                 } catch (EOFException e) {
                     break;
                     // normal end of file
