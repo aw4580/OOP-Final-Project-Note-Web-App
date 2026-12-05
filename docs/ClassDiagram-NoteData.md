@@ -2,16 +2,17 @@
 classDiagram
     class NoteData {
         -type : String
-        -text : String
-        -coordinate : Coordinate
+        -textContent : String
+        -position : Coordinate
         -expireTime : String
         -color : String
         +getType() String
         +setType(type : String) void
         +getText() String
         +setText(text : String) void
-        +getCoordinate() Coordinate
-        +setCoordinate(coordinate : Coordinate) void
+        +getCoordinates() int[]
+        +setCoordinate(position : Coordinate) void
+        +setCoordinates(x : Integer, y : Integer) void
         +getExpireTime() String
         +setExpireTime(expireTime : String) void
         +getColor() String
