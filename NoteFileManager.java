@@ -40,7 +40,7 @@ public class NoteFileManager {
      * @throws IOException            Exception if writing to disk fails
      * @throws ClassNotFoundException  Exception when casting object back to original class
      */
-    public void writeAll(String filePath, ArrayList<Note> notes)
+    public <T extends Note> void writeAll(String filePath, ArrayList<T> notes)
             throws IOException, ClassNotFoundException {
         ArrayList<Note> combined = read(filePath);
         combined.addAll(notes);
