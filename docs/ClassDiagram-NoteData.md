@@ -17,5 +17,6 @@ classDiagram
         +setExpireTime(expireTime : String) void
         +getColor() String
         +setColor(color : String) void
+        +toJson() String
     }
 ```

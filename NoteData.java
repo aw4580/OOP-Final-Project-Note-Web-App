@@ -1,3 +1,6 @@
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 public class NoteData {
 
     private String type;
@@ -5,6 +8,10 @@ public class NoteData {
     private final Coordinate position = new Coordinate(0, 0);
     private String expireTime;
     private String color;
+
+    private static final Gson GSON = new GsonBuilder()
+                .serializeNulls()
+                .create();
 
     public String getType() {
         return type;
@@ -42,5 +49,9 @@ public class NoteData {
     }
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String toJson() {    
+        return GSON.toJson(this);
     }
 }
