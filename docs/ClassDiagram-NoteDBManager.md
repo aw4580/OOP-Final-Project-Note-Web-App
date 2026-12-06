@@ -24,9 +24,13 @@ classDiagram
     class NoteHandler {
         -GSON : Gson
         +fromJson(json : String)$ Note
-        +createNote(type : String)$ Note
     }
 
     NoteDBManager <|-- NoteSQLiteManager
     NoteSQLiteManager --> NoteHandler : creates notes with
+    NoteHandler --> NoteFactory : creates note types with
+
+    class NoteFactory {
+        +create(type : String)$ Note
+    }
 ```

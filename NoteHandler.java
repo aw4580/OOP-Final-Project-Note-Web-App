@@ -9,23 +9,8 @@ public class NoteHandler {
         if (data == null) {
             throw new IllegalArgumentException("Note JSON must not be null or empty");
         }
-        Note note = createNote(data.getType());
+        Note note = NoteFactory.create(data.getType());
         note.setNoteData(data);
         return note;
-    }
-
-    /** Creates a note implementation from the type stored in its NoteData. */
-    public static Note createNote(String type) {
-        if (type == null) {
-            throw new IllegalArgumentException("Note type must not be null");
-        }
-        switch (type) {
-            case "HoverableNote": return new HoverableNote();
-            case "ColorableNote": return new ColorableNote();
-            case "ExpirableNote": return new ExpirableNote();
-            case "GoldenNote": return new GoldenNote();
-            case "SpecialNote": return new SpecialNote();
-            default: throw new IllegalArgumentException("Unknown note type: " + type);
-        }
     }
 }
