@@ -5,7 +5,7 @@ public class NoteData {
 
     private String type;
     private String textContent;
-    private final Coordinate position = new Coordinate(0, 0);
+    private Coordinate position = new Coordinate(0, 0);
     private String expireTime;
     private String color;
 

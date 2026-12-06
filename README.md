@@ -19,4 +19,4 @@ With JDK 17 or newer and Maven installed, run this from the project folder:
 mvn compile exec:java
 ```
 
-Open <http://127.0.0.1:8080>. The form submits coordinates to the Javalin server, which updates the Java `MainUI` position.
+Open <http://127.0.0.1:8080>. The form submits parameters to the Javalin server, which writes to DB and then loads the Note from DB.
