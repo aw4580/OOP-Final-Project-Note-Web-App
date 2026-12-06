@@ -27,6 +27,19 @@ label {
   gap: 0.25rem;
 }
 
+.note-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 2.5rem;
+  box-sizing: border-box;
+}
+
 input, button {
   min-width: 0;
   padding: 0.5rem;
@@ -62,4 +75,14 @@ output:empty {
   border: 1px solid #222;
   background: #fff8c5;
   overflow-wrap: break-word;
+  overflow: auto;
+}
+
+.note-hover-message {
+  display: none;
+}
+
+.note:hover .note-hover-message,
+.note:focus .note-hover-message {
+  display: block;
 }

@@ -8,6 +8,7 @@ public class NoteData {
     private Coordinate position = new Coordinate(0, 0);
     private String expireTime;
     private String color;
+    private String hoverMessage;
 
     private static final Gson GSON = new GsonBuilder()
                 .serializeNulls()
@@ -51,7 +52,14 @@ public class NoteData {
         this.color = color;
     }
 
-    public String toJson() {    
+    public String getHoverMessage() {
+        return hoverMessage;
+    }
+    public void setHoverMessage(String hoverMessage) {
+        this.hoverMessage = hoverMessage;
+    }
+
+    public String toJson() {
         return GSON.toJson(this);
     }
 }

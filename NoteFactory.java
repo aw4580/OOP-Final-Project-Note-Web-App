@@ -16,6 +16,7 @@ public class NoteFactory {
             case "ExpirableNote": return new ExpirableNote();
             case "golden":
             case "GoldenNote": return new GoldenNote();
+            case "special":
             case "SpecialNote": return new SpecialNote();
             default: throw new IllegalArgumentException("Unknown note type: " + type);
         }

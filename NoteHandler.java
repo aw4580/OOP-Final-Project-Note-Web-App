@@ -10,7 +10,13 @@ public class NoteHandler {
         data.setType(type);
         data.setCoordinates(x, y);
         data.setText(text);
-        note.setNoteData(data);
+        return note;
+    }
+
+    public static Note create(String type, int x, int y, String text,
+            String color, String hoverMessage, String expireTime) {
+        Note note = create(type, x, y, text);
+        note.applyFormOptions(color, hoverMessage, expireTime);
         return note;
     }
 

@@ -56,5 +56,6 @@ public abstract class Note {
         this.noteData = noteData;
     }
 
-    public abstract void show();
+    void applyFormOptions(String color, String hoverMessage, String expireTime) {
+    }
 }

@@ -1,10 +1,18 @@
 public class GoldenNote extends Note implements Colored {
-    @Override
-    public String getColor() {
-        return "#FFD700";
+    private static final String GOLD = "#FFD700";
+
+    public GoldenNote() {
+        getNoteData().setColor(GOLD);
     }
 
     @Override
-    public void show() {
+    public String getColor() {
+        return GOLD;
+    }
+
+    @Override
+    public void setNoteData(NoteData noteData) {
+        noteData.setColor(GOLD);
+        super.setNoteData(noteData);
     }
 }
