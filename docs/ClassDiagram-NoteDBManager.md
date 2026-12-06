@@ -1,0 +1,25 @@
+```mermaid
+classDiagram
+    class NoteDBManager {
+        <<abstract>>
+        -db : String
+        #NoteDBManager(db : String)
+        +writeOne(note : Note) void
+        +writeOne(filePath : String, note : Note)* void
+        +writeAll(notes : ArrayList~T~) void
+        +writeAll(filePath : String, notes : ArrayList~T~)* void
+        +readAll() ArrayList~Note~
+        +readAll(filePath : String)* ArrayList~Note~
+    }
+
+    class NoteSQLiteDBManager {
+        -GSON : Gson
+        +NoteSQLiteDBManager(db : String)
+        +writeOne(filePath : String, note : Note) void
+        +writeAll(filePath : String, notes : ArrayList~T~) void
+        +readAll(filePath : String) ArrayList~Note~
+        -connect(filePath : String) Connection
+        -ensureTable(connection : Connection) void
+        -createNote(type : String) Note
+    }
+```
