@@ -46,6 +46,42 @@ public class NoteSQLiteManager extends NoteDBManager {
         }
     }
 
+    /** Deletes one note by UID from the specified SQLite database. */
+    @Override
+    public void deleteOne(String filePath, String uid) throws SQLException {
+        ArrayList<String> uids = new ArrayList<>();
+        uids.add(uid);
+        deleteSome(filePath, uids);
+    }
+
+    /** Deletes each note matching a UID in the specified SQLite database. */
+    @Override
+    public void deleteSome(String filePath, ArrayList<String> uids) throws SQLException {
+        if (uids == null) {
+            throw new IllegalArgumentException("UID list must not be null");
+        }
+        if (uids.isEmpty()) {
+            return;
+        }
+
+        try (Connection connection = connect(filePath)) {
+            ensureTable(connection);
+            connection.setAutoCommit(false);
+            try (PreparedStatement delete = connection.prepareStatement(
+                    "DELETE FROM notes WHERE uid = ?")) {
+                for (String uid : uids) {
+                    delete.setString(1, uid);
+                    delete.addBatch();
+                }
+                delete.executeBatch();
+                connection.commit();
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
     /** Reads notes from the specified SQLite database for this call. */
     @Override
     public ArrayList<Note> readAll(String filePath) throws SQLException {
