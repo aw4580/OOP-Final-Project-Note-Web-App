@@ -12,14 +12,21 @@ classDiagram
         +readAll(filePath : String)* ArrayList~Note~
     }
 
-    class NoteSQLiteDBManager {
-        -GSON : Gson
-        +NoteSQLiteDBManager(db : String)
+    class NoteSQLiteManager {
+        +NoteSQLiteManager(db : String)
         +writeOne(filePath : String, note : Note) void
         +writeAll(filePath : String, notes : ArrayList~T~) void
         +readAll(filePath : String) ArrayList~Note~
         -connect(filePath : String) Connection
         -ensureTable(connection : Connection) void
-        -createNote(type : String) Note
     }
+
+    class NoteHandler {
+        -GSON : Gson
+        +fromJson(json : String)$ Note
+        +createNote(type : String)$ Note
+    }
+
+    NoteDBManager <|-- NoteSQLiteManager
+    NoteSQLiteManager --> NoteHandler : creates notes with
 ```

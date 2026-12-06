@@ -1,4 +1,3 @@
-import com.google.gson.Gson;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -10,10 +9,8 @@ import java.util.ArrayList;
 /**
  * Stores JSON-formatted NoteData in a SQLite database.
 */
-public class NoteSQLiteDBManager extends NoteDBManager {
-    private static final Gson GSON = new Gson();
-
-    public NoteSQLiteDBManager(String db) {
+public class NoteSQLiteManager extends NoteDBManager {
+    public NoteSQLiteManager(String db) {
         super(db);
     }
 
@@ -57,10 +54,7 @@ public class NoteSQLiteDBManager extends NoteDBManager {
             try (Statement query = connection.createStatement();
                  ResultSet results = query.executeQuery("SELECT note_data FROM notes ORDER BY id")) {
                 while (results.next()) {
-                    NoteData data = GSON.fromJson(results.getString("note_data"), NoteData.class);
-                    Note note = createNote(data.getType());
-                    note.setNoteData(data);
-                    notes.add(note);
+                    notes.add(NoteHandler.fromJson(results.getString("note_data")));
                 }
             }
         }
@@ -81,17 +75,4 @@ public class NoteSQLiteDBManager extends NoteDBManager {
         }
     }
 
-    private static Note createNote(String type) throws SQLException {
-        if (type == null) {
-            throw new SQLException("Stored note data has no type");
-        }
-        switch (type) {
-            case "HoverableNote": return new HoverableNote();
-            case "ColorableNote": return new ColorableNote();
-            case "ExpirableNote": return new ExpirableNote();
-            case "GoldenNote": return new GoldenNote();
-            case "SpecialNote": return new SpecialNote();
-            default: throw new SQLException("Unknown stored note type: " + type);
-        }
-    }
 }
