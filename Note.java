@@ -1,7 +1,7 @@
 import java.util.UUID;
 
 public abstract class Note {
-    private final String UID = UUID.randomUUID().toString();
+    private String UID = UUID.randomUUID().toString();
     private Integer count = 0;
     /*
     private String textContent = "";
@@ -11,6 +11,13 @@ public abstract class Note {
 
     public String getUID() {
         return UID;
+    }
+
+    void restoreUID(String uid) {
+        if (uid == null || uid.isBlank()) {
+            throw new IllegalArgumentException("Note UID must not be blank");
+        }
+        UID = uid;
     }
 
     public Integer getCount() {

@@ -27,7 +27,7 @@ public class NoteSQLiteManager extends NoteDBManager {
     public <T extends Note> void writeAll(String filePath, ArrayList<T> notes) throws SQLException {
         try (Connection connection = connect(filePath)) {
             ensureTable(connection);
-            String sql = "INSERT INTO notes (note_data) VALUES (?)";
+            String sql = "INSERT INTO notes (uid, note_data) VALUES (?, ?)";
             try (PreparedStatement insert = connection.prepareStatement(sql)) {
                 for (Note note : notes) {
                     if (note == null || note.getNoteData() == null) {
@@ -37,7 +37,8 @@ public class NoteSQLiteManager extends NoteDBManager {
                     if (data.getType() == null || data.getType().isBlank()) {
                         data.setType(note.getClass().getSimpleName());
                     }
-                    insert.setString(1, data.toJson());
+                    insert.setString(1, note.getUID());
+                    insert.setString(2, data.toJson());
                     insert.addBatch();
                 }
                 insert.executeBatch();
@@ -52,9 +53,10 @@ public class NoteSQLiteManager extends NoteDBManager {
         try (Connection connection = connect(filePath)) {
             ensureTable(connection);
             try (Statement query = connection.createStatement();
-                 ResultSet results = query.executeQuery("SELECT note_data FROM notes ORDER BY id")) {
+                 ResultSet results = query.executeQuery("SELECT uid, note_data FROM notes ORDER BY id")) {
                 while (results.next()) {
-                    notes.add(NoteHandler.fromJson(results.getString("note_data")));
+                    notes.add(NoteHandler.fromJson(
+                            results.getString("note_data"), results.getString("uid")));
                 }
             }
         }
@@ -71,7 +73,36 @@ public class NoteSQLiteManager extends NoteDBManager {
     private static void ensureTable(Connection connection) throws SQLException {
         try (Statement statement = connection.createStatement()) {
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS notes ("
-                    + "id INTEGER PRIMARY KEY AUTOINCREMENT, note_data TEXT NOT NULL)");
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, note_data TEXT NOT NULL)");
+            boolean hasUid = false;
+            try (ResultSet columns = statement.executeQuery("PRAGMA table_info(notes)")) {
+                while (columns.next()) {
+                    if ("uid".equalsIgnoreCase(columns.getString("name"))) {
+                        hasUid = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasUid) {
+                statement.executeUpdate("ALTER TABLE notes ADD COLUMN uid TEXT");
+            }
+            ArrayList<Long> rowsMissingUid = new ArrayList<>();
+            try (ResultSet missingUids = statement.executeQuery(
+                    "SELECT id FROM notes WHERE uid IS NULL OR uid = ''")) {
+                while (missingUids.next()) {
+                    rowsMissingUid.add(missingUids.getLong("id"));
+                }
+            }
+            try (PreparedStatement update = connection.prepareStatement(
+                    "UPDATE notes SET uid = ? WHERE id = ?")) {
+                for (Long id : rowsMissingUid) {
+                    update.setString(1, java.util.UUID.randomUUID().toString());
+                    update.setLong(2, id);
+                    update.addBatch();
+                }
+                update.executeBatch();
+            }
+            statement.executeUpdate("CREATE UNIQUE INDEX IF NOT EXISTS idx_notes_uid ON notes(uid)");
         }
     }
 

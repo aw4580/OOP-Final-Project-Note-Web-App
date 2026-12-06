@@ -16,12 +16,20 @@ public class NoteHandler {
 
     /** Reconstructs a note and its data from the stored JSON representation. */
     public static Note fromJson(String json) {
+        return fromJson(json, null);
+    }
+
+    /** Reconstructs a note, its data, and its persisted UID. */
+    public static Note fromJson(String json, String uid) {
         NoteData data = GSON.fromJson(json, NoteData.class);
         if (data == null) {
             throw new IllegalArgumentException("Note JSON must not be null or empty");
         }
         Note note = NoteFactory.create(data.getType());
         note.setNoteData(data);
+        if (uid != null) {
+            note.restoreUID(uid);
+        }
         return note;
     }
 }
