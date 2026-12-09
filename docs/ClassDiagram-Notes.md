@@ -48,10 +48,12 @@ classDiagram
             <<interface>>
             +getExpireTime() String
             +setExpireTime(String) void
+            +isExpired() Boolean
         }
 
         class Hoverable {
             <<interface>>
+            +isRevealOnHover() boolean
         }
     }
 
