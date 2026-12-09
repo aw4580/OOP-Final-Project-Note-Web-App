@@ -71,20 +71,17 @@ classDiagram
         }
 
         class ColorableNote {
-            ~String BROWSER_SCRIPT$
             -Pattern HEX_COLOR$
             +getColor() / setColor()
             ~applyFormOptions(...) void
         }
 
         class ExpirableNote {
-            ~String BROWSER_SCRIPT$
             +getExpireTime() / setExpireTime()
             ~applyFormOptions(...) void
         }
 
         class HoverableNote {
-            ~String BROWSER_SCRIPT$
             ~applyFormOptions(...) void
             ~setHoverMessage(NoteData, String)$ void
         }

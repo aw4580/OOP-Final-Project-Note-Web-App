@@ -27,12 +27,6 @@ public class NoteServer {
             config.routes.get("/", ctx -> ctx.html(page));
             config.routes.get("/styles.css", ctx -> ctx.contentType("text/css").result(styles));
             config.routes.get("/eventListener.js", ctx -> ctx.contentType("text/javascript").result(script));
-            config.routes.get("/expirableNote.js",
-                    ctx -> ctx.contentType("text/javascript").result(ExpirableNote.BROWSER_SCRIPT));
-            config.routes.get("/hoverableNote.js",
-                    ctx -> ctx.contentType("text/javascript").result(HoverableNote.BROWSER_SCRIPT));
-            config.routes.get("/colorableNote.js",
-                    ctx -> ctx.contentType("text/javascript").result(ColorableNote.BROWSER_SCRIPT));
             config.routes.get("/noteRenderer.js",
                     ctx -> ctx.contentType("text/javascript").result(renderer));
             config.routes.get("/notes", ctx -> {
